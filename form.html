@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استمارة تبادل الزيارات - مدرسة قباء</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        :root { --royal-purple: #3e007c; --gold-accent: #d4af37; --light-purple: #f3e5f5; --success-green: #27ae60; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #3e007c 0%, #1a0033 100%); padding: 20px; color: #333; min-height: 100vh; }
+        
+        /* الحاوية الرئيسية للاستمارة */
+        .form-container { max-width: 850px; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 15px 50px rgba(0,0,0,0.5); margin: auto; border: 2px solid var(--gold-accent); }
+        
+        .header-section { text-align: center; border-bottom: 3px double var(--gold-accent); padding-bottom: 20px; margin-bottom: 30px; }
+        .school-name { font-size: 24px; font-weight: bold; color: var(--royal-purple); margin-bottom: 5px; }
+        .form-title { font-size: 30px; font-weight: 900; color: var(--royal-purple); text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        
+        .section-title { background: var(--light-purple); padding: 10px; border-radius: 5px; font-weight: bold; margin-top: 25px; border-right: 5px solid var(--royal-purple); color: var(--royal-purple); }
+        
+        label { display: block; margin-top: 18px; font-weight: 600; color: #444; }
+        select, input, textarea { width: 100%; padding: 12px; margin-top: 8px; border: 1px solid #ccc; border-radius: 10px; box-sizing: border-box; font-size: 16px; background-color: #fafafa; font-family: inherit; }
+        
+        .grid-container { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        
+        .footer-signature { margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; text-align: left; font-weight: bold; color: var(--royal-purple); font-size: 18px; }
+        
+        /* تنسيق الأزرار */
+        .btn-group { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+        .btn { padding: 15px 30px; border: none; border-radius: 50px; cursor: pointer; font-size: 16px; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.2); color: white; }
+        
+        .btn-direct-pdf { background: var(--gold-accent); color: #000; } /* زر الحفظ المباشر */
+        .btn-send { background: var(--success-green); }
+        .btn-print { background: #e74c3c; }
+        
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); opacity: 0.9; }
+
+        @media (max-width: 600px) { .grid-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="form-container" id="content-to-export">
+    <div class="header-section">
+        <div class="school-name">مدرسة قباء للتعليم الأساسي</div>
+        <div class="form-title">استمارة تبادل الزيارات</div>
+    </div>
+
+    <form id="visitForm">
+        <div class="grid-container">
+            <div>
+                <label>👤 المعلمة الزائرة:</label>
+                <select id="visitor">
+                    <option>أمل السنانية</option><option>ساره المعمرية</option><option>سلامة الحوسنية</option>
+                    <option>غنية الغدانية</option><option>فاطمة العزيزية</option><option>مريم الأزدي</option>
+                    <option>مويزة الكيومية</option><option>مها المكتومية</option>
+                </select>
+            </div>
+            <div>
+                <label>👩‍🏫 المعلمة المزارة:</label>
+                <select id="visited">
+                    <option>أمل السنانية</option><option>ساره المعمرية</option><option>سلامة الحوسنية</option>
+                    <option>غنية الغدانية</option><option>فاطمة العزيزية</option><option>مريم الأزدي</option>
+                    <option>مويزة الكيومية</option><option>مها المكتومية</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid-container">
+            <div><label>📅 التاريخ واليوم:</label><input type="date" id="visitDate"></div>
+            <div>
+                <label>⏰ الحصة الدراسية:</label>
+                <select id="lessonTime">
+                    <option>الأولى</option><option>الثانية</option><option>الثالثة</option><option>الرابعة</option>
+                    <option>الخامسة</option><option>السادسة</option><option>السابعة</option><option>الثامنة</option>
+                </select>
+            </div>
+        </div>
+
+        <label>🏫 الصف الدراسي:</label><input type="text" id="className" placeholder="اكتبي الصف هنا...">
+        <label>🎯 الهدف من الزيارة:</label><textarea id="goal" rows="2"></textarea>
+
+        <div class="section-title">🔍 التقييم الفني</div>
+        <label style="color: #27ae60;">✅ جوانب القوة:</label>
+        <textarea id="strengths" rows="4" style="border-right: 5px solid #27ae60;"></textarea>
+
+        <label style="color: #e67e22;">🚀 جوانب تحتاج إلى تطوير:</label>
+        <textarea id="improvements" rows="4" style="border-right: 5px solid #e67e22;"></textarea>
+
+        <div class="footer-signature">إعداد: منى الغدانية</div>
+    </form>
+</div>
+
+<div class="btn-group">
+    <button type="button" class="btn btn-direct-pdf" onclick="downloadPDF()">
+        💾 حفظ كملف PDF مباشر
+    </button>
+    
+    <button type="button" class="btn btn-send" onclick="sendEmail()">
+        ✈️ إرسال عبر الإيميل
+    </button>
+    
+    <button type="button" class="btn btn-print" onclick="window.print()">
+        🖨️ طباعة / معاينة
+    </button>
+</div>
+
+<script>
+    // وظيفة الحفظ المباشر كملف PDF
+    function downloadPDF() {
+        const element = document.getElementById('content-to-export');
+        const visitorName = document.getElementById('visited').value;
+        const opt = {
+            margin:       10,
+            filename:     `زيارة_${visitorName}.pdf`,
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, useCORS: true },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        // تشغيل التحويل والتحميل
+        html2pdf().set(opt).from(element).save();
+    }
+
+    // وظيفة الإرسال للإيميل
+    function sendEmail() {
+        const email = "munaalghadani@gmail.com";
+        const visitor = document.getElementById('visitor').value;
+        const visited = document.getElementById('visited').value;
+        const subject = encodeURIComponent(`استمارة زيارة: ${visited}`);
+        
+        let bodyText = `تمت الزيارة بواسطة: ${visitor}\nالمعلمة المزارة: ${visited}\n`;
+        bodyText += `التاريخ: ${document.getElementById('visitDate').value}\n`;
+        bodyText += `الصف: ${document.getElementById('className').value}\n`;
+        bodyText += `---------------------------\n`;
+        bodyText += `جوانب القوة: ${document.getElementById('strengths').value}\n`;
+        bodyText += `جوانب التطوير: ${document.getElementById('improvements').value}`;
+
+        window.location.href = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+    }
+</script>
+
+</body>
+</html>
